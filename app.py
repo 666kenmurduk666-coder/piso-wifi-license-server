@@ -332,23 +332,48 @@ def _sb_activate(license_key: str, device_id: str, app_version: str | None = Non
 
 
 def list_keys_backend():
-    return _sb_list_keys() if _use_supabase() else _json_list_keys()
+    if _use_supabase():
+        try:
+            return _sb_list_keys()
+        except Exception:
+            return _json_list_keys()
+    return _json_list_keys()
 
 
 def get_key_backend(license_key: str):
-    return _sb_get_key(license_key) if _use_supabase() else _json_get_key(license_key)
+    if _use_supabase():
+        try:
+            return _sb_get_key(license_key)
+        except Exception:
+            return _json_get_key(license_key)
+    return _json_get_key(license_key)
 
 
 def create_key_backend(body: CreateKeyReq):
-    return _sb_create_key(body) if _use_supabase() else _json_create_key(body)
+    if _use_supabase():
+        try:
+            return _sb_create_key(body)
+        except Exception:
+            return _json_create_key(body)
+    return _json_create_key(body)
 
 
 def revoke_key_backend(license_key: str, reason: str):
-    return _sb_revoke(license_key, reason) if _use_supabase() else _json_revoke(license_key, reason)
+    if _use_supabase():
+        try:
+            return _sb_revoke(license_key, reason)
+        except Exception:
+            return _json_revoke(license_key, reason)
+    return _json_revoke(license_key, reason)
 
 
 def activate_backend(license_key: str, device_id: str, app_version: str | None = None):
-    return _sb_activate(license_key, device_id, app_version) if _use_supabase() else _json_activate(license_key, device_id, app_version)
+    if _use_supabase():
+        try:
+            return _sb_activate(license_key, device_id, app_version)
+        except Exception:
+            return _json_activate(license_key, device_id, app_version)
+    return _json_activate(license_key, device_id, app_version)
 
 
 @app.get("/health")
