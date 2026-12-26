@@ -63,14 +63,23 @@ def _sb_request(method: str, path: str, *, query: dict[str, Any] | None = None, 
         url += "?" + urlencode(query, doseq=True)
     data = None if body is None else json.dumps(body).encode("utf-8")
     req = urlrequest.Request(url, data=data, method=method.upper(), headers=_sb_headers(prefer=prefer))
-    with urlrequest.urlopen(req, timeout=20) as resp:
-        raw = resp.read().decode("utf-8")
-        if not raw:
-            return None
+    try:
+        with urlrequest.urlopen(req, timeout=20) as resp:
+            raw = resp.read().decode("utf-8")
+            if not raw:
+                return None
+            try:
+                return json.loads(raw)
+            except Exception:
+                return raw
+    except Exception as e:
+        body_txt = ""
         try:
-            return json.loads(raw)
+            if hasattr(e, 'read'):
+                body_txt = e.read().decode('utf-8', errors='ignore')[:500]
         except Exception:
-            return raw
+            pass
+        raise HTTPException(status_code=502, detail={"supabase_error": str(e)[:200], "body": body_txt})
 
 
 def _load() -> dict[str, Any]:
