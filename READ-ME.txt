@@ -1,0 +1,11 @@
+﻿PISO WIFI LICENSE SERVER (UPLOAD FOLDER)
+
+Files:
+- app.py
+- requirements.txt
+- Dockerfile
+- .env.example
+
+Do NOT upload your real .env or data/ folder.
+
+Supabase SQL is in the main project: docs/SUPABASE_LICENSE_SCHEMA.sql
