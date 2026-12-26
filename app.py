@@ -20,7 +20,10 @@ DB = DATA / "licenses.json"
 ADMIN_TOKEN = os.getenv("LICENSE_ADMIN_TOKEN", "change-me-admin-token")
 SUPABASE_URL = (os.getenv("SUPABASE_URL") or "").rstrip("/")
 SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or ""
-DB_MODE = (os.getenv("LICENSE_DB_MODE") or ("supabase" if SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY else "json")).lower()
+DB_MODE = (os.getenv("LICENSE_DB_MODE") or "json").strip().lower()
+# only use supabase when explicitly requested
+if DB_MODE != "supabase":
+    DB_MODE = "json"
 
 
 def _now() -> datetime:
